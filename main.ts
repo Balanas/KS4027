@@ -15,6 +15,11 @@ function Iniciar () {
         basic.pause(2000)
         pins.servoWritePin(AnalogPin.P9, 0)
     }
+    if (pins.digitalReadPin(DigitalPin.P15) == 1) {
+        pins.servoWritePin(AnalogPin.P8, 90)
+        basic.pause(2000)
+        pins.servoWritePin(AnalogPin.P8, 0)
+    }
 }
 function Temperatura () {
     if (grove.readTemperatureHumidity(dht11, false)) {
@@ -33,12 +38,12 @@ input.onButtonPressed(Button.A, function () {
     Encender_RGB()
     Temperatura()
 })
-function Apagar_RGB () {
-    RGB.showColor(neopixel.colors(NeoPixelColors.Black))
-}
 input.onButtonPressed(Button.B, function () {
     Apagar_RGB()
 })
+function Apagar_RGB () {
+    RGB.showColor(neopixel.colors(NeoPixelColors.Black))
+}
 let Hum = 0
 let Temp = 0
 let Humo = 0
