@@ -15,7 +15,7 @@ function Iniciar () {
         basic.pause(2000)
         pins.servoWritePin(AnalogPin.P9, 0)
     }
-    if (pins.digitalReadPin(DigitalPin.P15) == 1) {
+    if (pins.digitalReadPin(DigitalPin.P15) > 1) {
         pins.servoWritePin(AnalogPin.P8, 90)
         basic.pause(2000)
         pins.servoWritePin(AnalogPin.P8, 0)
