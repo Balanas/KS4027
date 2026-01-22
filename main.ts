@@ -1,4 +1,22 @@
-input.onButtonPressed(Button.A, function () {
+function Iniciar () {
+    I2C_LCD1602.LcdInit(0)
+    pins.servoWritePin(AnalogPin.P9, 0)
+    RGB = neopixel.create(DigitalPin.P0, 24, NeoPixelMode.RGB)
+    dht11 = grove.connectToDHT11(DigitalPin.P2, false)
+    Humo = pins.map(
+    0,
+    0,
+    1023,
+    0,
+    10
+    )
+    if (Humo > 5) {
+        pins.servoWritePin(AnalogPin.P9, 90)
+        basic.pause(2000)
+        pins.servoWritePin(AnalogPin.P9, 0)
+    }
+}
+function Temperatura () {
     if (grove.readTemperatureHumidity(dht11, false)) {
         Temp = grove.getTemperatureCelsius(dht11)
         Hum = grove.getHumidity(dht11)
@@ -7,22 +25,23 @@ input.onButtonPressed(Button.A, function () {
         basic.pause(2000)
         I2C_LCD1602.clear()
     }
+}
+function Encender_RGB () {
+    RGB.showColor(neopixel.colors(NeoPixelColors.White))
+}
+input.onButtonPressed(Button.A, function () {
+    Encender_RGB()
+    Temperatura()
+})
+function Apagar_RGB () {
+    RGB.showColor(neopixel.colors(NeoPixelColors.Black))
+}
+input.onButtonPressed(Button.B, function () {
+    Apagar_RGB()
 })
 let Hum = 0
 let Temp = 0
+let Humo = 0
 let dht11: grove.sensors.DHT11Helper = null
-I2C_LCD1602.LcdInit(0)
-pins.servoWritePin(AnalogPin.P9, 0)
-dht11 = grove.connectToDHT11(DigitalPin.P2, false)
-let Humo = pins.map(
-0,
-0,
-1023,
-0,
-10
-)
-if (Humo > 5) {
-    pins.servoWritePin(AnalogPin.P9, 90)
-    basic.pause(2000)
-    pins.servoWritePin(AnalogPin.P9, 0)
-}
+let RGB: neopixel.Strip = null
+Iniciar()
